@@ -82,7 +82,7 @@ const ProductDetail = ({ user, cart, setCart, products }) => {
                 fontWeight: 'bold',
                 margin: 0
               }}>
-                ${product.price}
+                Rs.{product.price}
               </p>
             </div>
             
@@ -123,7 +123,7 @@ const ProductDetail = ({ user, cart, setCart, products }) => {
                 width: '100%'
               }}
             >
-              🛒 Add to Cart - ${product.price}
+              🛒 Add to Cart - Rs.{product.price}
             </button>
           </div>
         </div>

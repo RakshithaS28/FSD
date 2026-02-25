@@ -28,7 +28,9 @@ const AdminDashboard = ({ user }) => {
             </div>
             <div style={{ background: 'var(--light-brown)', padding: '20px', borderRadius: '10px', textAlign: 'center' }}>
               <h4>Revenue</h4>
-              <p style={{ fontSize: '2rem', fontWeight: 'bold', color: 'var(--dark-brown)' }}>$24,580</p>
+              <p style={{ fontSize: '2rem', fontWeight: 'bold', color: 'var(--dark-brown)' }}>Rs.35000
+                
+              </p>
             </div>
           </div>
         </div>
@@ -58,9 +60,9 @@ const AdminDashboard = ({ user }) => {
               </thead>
               <tbody>
                 {[
-                  { name: 'John Doe', email: 'john@example.com', role: 'Customer', status: 'Active' },
-                  { name: 'Artisan Group', email: 'artisan@tribal.com', role: 'Artisan', status: 'Active' },
-                  { name: 'Cultural Expert', email: 'expert@heritage.com', role: 'Consultant', status: 'Pending' }
+                  { name: 'Lakshmi', email: 'lakshmi@gmail.com', role: 'Customer', status: 'Active' },
+                  { name: 'Artisan Group', email: 'artisantribal@gmail.com', role: 'Artisan', status: 'Active' },
+                  { name: 'Cultural Expert', email: 'heritageexpert@gmail.com', role: 'Consultant', status: 'Pending' }
                 ].map((user, index) => (
                   <tr key={index} style={{ borderBottom: '1px solid var(--light-brown)' }}>
                     <td style={{ padding: '12px' }}>
@@ -102,9 +104,9 @@ const AdminDashboard = ({ user }) => {
           <h4>Pending Product Approvals</h4>
           <div style={{ display: 'grid', gap: '15px', marginTop: '20px' }}>
             {[
-              { name: 'Traditional Mask', artisan: 'Tribal Artists', price: '$65.00', status: 'Pending Review' },
-              { name: 'Handwoven Rug', artisan: 'Weavers Collective', price: '$120.00', status: 'Pending Review' },
-              { name: 'Clay Pottery Set', artisan: 'Pottery Masters', price: '$89.99', status: 'Approved' }
+              { name: 'Traditional Mask', artisan: 'Tribal Artists', price: 'Rs.300', status: 'Pending Review' },
+              { name: 'Handwoven Rug', artisan: 'Weavers Collective', price: 'Rs.120', status: 'Pending Review' },
+              { name: 'Clay Pottery Set', artisan: 'Pottery Masters', price: 'Rs.440', status: 'Approved' }
             ].map((product, index) => (
               <div key={index} style={{ 
                 padding: '15px', 
@@ -168,7 +170,7 @@ const AdminDashboard = ({ user }) => {
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span>Monthly Revenue</span>
-                  <strong>$8,450</strong>
+                  <strong>Rs.15000</strong>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span>Conversion Rate</span>
@@ -176,7 +178,7 @@ const AdminDashboard = ({ user }) => {
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span>Avg. Order Value</span>
-                  <strong>$75.80</strong>
+                  <strong>Rs.250</strong>
                 </div>
               </div>
             </div>
@@ -268,7 +270,7 @@ const AdminDashboard = ({ user }) => {
             <h3>Revenue Tracking</h3>
             <p>Monitor all platform transactions</p>
             <div style={{ marginTop: '15px', padding: '10px', background: 'var(--cream)', borderRadius: '5px' }}>
-              <strong>$24,580 Revenue</strong>
+              <strong>Rs.35000 Revenue</strong>
             </div>
           </div>
         </div>

@@ -13,7 +13,7 @@ const CartItem = ({ item, onRemove }) => {
         <p style={{ color: 'var(--secondary-brown)', marginBottom: '10px' }}>
           By {item.artisan}
         </p>
-        <p className="product-price">${item.price}</p>
+        <p className="product-price">Rs.{item.price}</p>
       </div>
       <button 
         onClick={() => onRemove(item.id)}

@@ -2,7 +2,7 @@ export const initialProducts = [
   {
     id: 1,
     name: "Tribal Terracotta Pottery",
-    price: 45.99,
+    price: 250,
     image: "/images/Tribal Terracotta Pottery.jpg",
     artisan: "Warli Pottery Collective",
     description: "Handcrafted terracotta pots using ancient tribal techniques. Each pot is sun-dried and features traditional Warli art patterns depicting daily tribal life.",
@@ -13,7 +13,7 @@ export const initialProducts = [
   {
     id: 2,
     name: "Bamboo Weaving Basket",
-    price: 32.50,
+    price: 350,
     image: "/images/Bamboo Weaving Basket.jpg",
     artisan: "Bamboo Weavers Tribe",
     description: "Traditional bamboo basket woven by tribal artisans using sustainable harvesting methods. Perfect for storage and decorative purposes.",
@@ -24,7 +24,7 @@ export const initialProducts = [
   {
     id: 3,
     name: "Tribal Wood Carving Art",
-    price: 89.99,
+    price: 750,
     image: "/images/Tribal Wood Carving Art.jpg",
     artisan: "Gond Wood Carvers",
     description: "Intricate wood carving depicting tribal deities and nature spirits. Hand-carved from sustainable teak wood using traditional tools.",
@@ -35,7 +35,7 @@ export const initialProducts = [
   {
     id: 4,
     name: "Handwoven Tribal Shawl",
-    price: 55.00,
+    price: 550,
     image: "/images/Handwoven Tribal Shawl.jpeg",
     artisan: "Naga Weavers Community",
     description: "Warm handwoven shawl with traditional tribal patterns. Made using natural dyes from plants and minerals found in tribal regions.",
@@ -46,7 +46,7 @@ export const initialProducts = [
   {
     id: 5,
     name: "Tribal Beaded Jewelry",
-    price: 75.00,
+    price: 150,
     image: "/images/Tribal Beaded Jewelry.jpeg",
     artisan: "Bhil Bead Artists",
     description: "Authentic tribal jewelry made with natural beads, seeds, and semi-precious stones. Each piece tells a story of tribal heritage.",
@@ -57,7 +57,7 @@ export const initialProducts = [
   {
     id: 6,
     name: "Traditional Tribal Drum",
-    price: 120.00,
+    price: 200,
     image: "/images/Traditional Tribal Drum.jpeg",
     artisan: "Santhal Drum Makers",
     description: "Handcrafted tribal drum used in traditional ceremonies and festivals. Made from natural materials with authentic tribal artwork.",

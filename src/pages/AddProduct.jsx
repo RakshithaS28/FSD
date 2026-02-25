@@ -110,7 +110,7 @@ const AddProduct = ({ user, setProducts, products }) => {
             </div>
 
             <div className="form-group">
-              <label>Price ($)</label>
+              <label>Price (Rs.)</label>
               <input
                 type="number"
                 name="price"

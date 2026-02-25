@@ -9,6 +9,7 @@ const Login = ({ setUser }) => {
   })
   const [captcha, setCaptcha] = useState('')
   const [userCaptcha, setUserCaptcha] = useState('')
+  const [usernameError, setUsernameError] = useState('')
   const navigate = useNavigate()
 
   // Generate CAPTCHA
@@ -31,10 +32,29 @@ const Login = ({ setUser }) => {
       ...formData,
       [e.target.name]: e.target.value
     })
+    
+    // Validate email in real-time as user types
+    if (e.target.name === 'username') {
+      if (e.target.value && !e.target.value.includes('@gmail.com')) {
+        setUsernameError('invalid email')
+      } else {
+        setUsernameError('')
+      }
+    }
+  }
+
+  const validateUsername = (username) => {
+    return username.includes('@gmail.com')
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    
+    // Validate username contains @gmail.com
+    if (!validateUsername(formData.username)) {
+      setUsernameError('invalid email')
+      return
+    }
     
     if (userCaptcha !== captcha) {
       alert('CAPTCHA verification failed! Please try again.');
@@ -57,15 +77,30 @@ const Login = ({ setUser }) => {
 
         <form onSubmit={handleSubmit} className="desktop-login-form">
           <div className="desktop-form-group">
-            <label>Username</label>
+            <label>Email</label>
             <input
-              type="text"
+              type="email"
               name="username"
               value={formData.username}
               onChange={handleChange}
-              placeholder="Enter your username"
+              placeholder="Enter your email address"
               required
+              style={{
+                borderColor: usernameError ? '#ff4444' : '',
+                borderWidth: usernameError ? '2px' : '',
+                borderStyle: 'solid'
+              }}
             />
+            {usernameError && (
+              <div style={{ 
+                color: '#ff4444', 
+                fontSize: '14px', 
+                marginTop: '5px',
+                fontStyle: 'italic'
+              }}>
+                {usernameError}
+              </div>
+            )}
           </div>
 
           <div className="desktop-form-group">

@@ -10,6 +10,7 @@ const Signup = () => {
     password: '',
     confirmPassword: ''
   })
+  const [emailError, setEmailError] = useState('')
   const navigate = useNavigate()
 
   const handleChange = (e) => {
@@ -17,10 +18,30 @@ const Signup = () => {
       ...formData,
       [e.target.name]: e.target.value
     })
+    
+    // Validate email in real-time as user types
+    if (e.target.name === 'email') {
+      if (e.target.value && !e.target.value.includes('@gmail.com')) {
+        setEmailError('invalid email')
+      } else {
+        setEmailError('')
+      }
+    }
+  }
+
+  const validateEmail = (email) => {
+    return email.includes('@gmail.com')
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    
+    // Validate email contains @gmail.com
+    if (!validateEmail(formData.email)) {
+      setEmailError('invalid email')
+      return
+    }
+    
     if (formData.password !== formData.confirmPassword) {
       alert("Passwords don't match!")
       return
@@ -165,7 +186,7 @@ const Signup = () => {
               style={{
                 width: '100%',
                 padding: '15px 20px',
-                border: '2px solid var(--light-brown)',
+                border: `2px solid ${emailError ? '#ff4444' : 'var(--light-brown)'}`,
                 borderRadius: '10px',
                 fontSize: '16px',
                 transition: 'all 0.3s ease',
@@ -174,6 +195,16 @@ const Signup = () => {
               }}
               required
             />
+            {emailError && (
+              <div style={{ 
+                color: '#ff4444', 
+                fontSize: '14px', 
+                marginTop: '5px',
+                fontStyle: 'italic'
+              }}>
+                {emailError}
+              </div>
+            )}
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '30px' }}>

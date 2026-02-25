@@ -65,15 +65,15 @@ const Landing = () => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '30px', maxWidth: '800px', margin: '0 auto' }}>
           <div>
             <h4>📧 Email</h4>
-            <p>support@tribalcrafts.com</p>
+            <p>tribalhandicraftssupport@gmail.com</p>
           </div>
           <div>
             <h4>📞 Phone</h4>
-            <p>+1 (555) 123-4567</p>
+            <p>+91 9912367899</p>
           </div>
           <div>
             <h4>🏢 Address</h4>
-            <p>123 Craft Street, Heritage City</p>
+            <p>KLU Vaddeswaram</p>
           </div>
           <div>
             <h4>🕒 Hours</h4>

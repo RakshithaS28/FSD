@@ -12,19 +12,52 @@ const Checkout = ({ user, cart, setCart }) => {
     pincode: '',
     paymentMethod: ''
   })
+  const [pincodeError, setPincodeError] = useState('')
   const [showSuccess, setShowSuccess] = useState(false)
 
   const totalAmount = cart.reduce((sum, item) => sum + item.price, 0)
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    })
+    const { name, value } = e.target
+    
+    // For pincode field, only allow numbers
+    if (name === 'pincode') {
+      // Allow only digits (0-9)
+      const numericValue = value.replace(/[^0-9]/g, '')
+      
+      setFormData({
+        ...formData,
+        [name]: numericValue
+      })
+      
+      // Validate pincode length (Indian pincodes are 6 digits)
+      if (numericValue && numericValue.length !== 6) {
+        setPincodeError('Pincode must be 6 digits')
+      } else {
+        setPincodeError('')
+      }
+    } else {
+      setFormData({
+        ...formData,
+        [name]: value
+      })
+    }
+  }
+
+  const validatePincode = (pincode) => {
+    // Check if pincode is exactly 6 digits and contains only numbers
+    return /^\d{6}$/.test(pincode)
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    
+    // Validate pincode before submission
+    if (!validatePincode(formData.pincode)) {
+      setPincodeError('Please enter a valid 6-digit pincode')
+      return
+    }
+    
     setShowSuccess(true)
     setTimeout(() => {
       setCart([])
@@ -64,8 +97,9 @@ const Checkout = ({ user, cart, setCart }) => {
             borderRadius: '10px',
             marginBottom: '20px'
           }}>
-            <p style={{ margin: '5px 0' }}><strong>Order Total:</strong> ${totalAmount.toFixed(2)}</p>
+            <p style={{ margin: '5px 0' }}><strong>Order Total:</strong> Rs.{totalAmount.toFixed(2)}</p>
             <p style={{ margin: '5px 0' }}><strong>Shipping to:</strong> {formData.address}</p>
+            <p style={{ margin: '5px 0' }}><strong>Pincode:</strong> {formData.pincode}</p>
           </div>
         </div>
       </div>
@@ -133,14 +167,34 @@ const Checkout = ({ user, cart, setCart }) => {
               </div>
 
               <div className="form-group" style={{ marginBottom: '30px' }}>
-                <label>Pincode</label>
+                <label>Pincode (6 digits)</label>
                 <input
                   type="text"
                   name="pincode"
                   value={formData.pincode}
                   onChange={handleChange}
+                  placeholder="Enter 6-digit pincode"
+                  maxLength="6"
+                  style={{
+                    borderColor: pincodeError ? '#ff4444' : '',
+                    borderWidth: pincodeError ? '2px' : '',
+                    borderStyle: 'solid'
+                  }}
                   required
                 />
+                {pincodeError && (
+                  <div style={{ 
+                    color: '#ff4444', 
+                    fontSize: '14px', 
+                    marginTop: '5px',
+                    fontStyle: 'italic'
+                  }}>
+                    {pincodeError}
+                  </div>
+                )}
+                <small style={{ color: 'var(--secondary-brown)', display: 'block', marginTop: '5px' }}>
+                  Indian pincodes are 6 digits long
+                </small>
               </div>
 
               <h4 style={{ marginBottom: '20px', color: 'var(--dark-brown)' }}>Payment Method</h4>
@@ -182,7 +236,7 @@ const Checkout = ({ user, cart, setCart }) => {
                 }}
                 disabled={!formData.paymentMethod}
               >
-                Place Order - ${totalAmount.toFixed(2)}
+                Place Order - Rs.{totalAmount.toFixed(2)}
               </button>
             </form>
           </div>
@@ -217,7 +271,7 @@ const Checkout = ({ user, cart, setCart }) => {
                   borderBottom: '1px solid var(--light-brown)'
                 }}>
                   <span style={{ flex: 1, fontSize: '0.9rem' }}>{item.name}</span>
-                  <span style={{ fontWeight: 'bold' }}>${item.price}</span>
+                  <span style={{ fontWeight: 'bold' }}>Rs.{item.price}</span>
                 </div>
               ))}
             </div>
@@ -231,7 +285,7 @@ const Checkout = ({ user, cart, setCart }) => {
               borderTop: '2px solid var(--light-brown)'
             }}>
               <span>Total:</span>
-              <span>${totalAmount.toFixed(2)}</span>
+              <span>Rs.{totalAmount.toFixed(2)}</span>
             </div>
           </div>
         </div>

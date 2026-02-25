@@ -92,7 +92,7 @@ const Cart = ({ user, cart, setCart }) => {
                     borderBottom: '1px solid var(--light-brown)'
                   }}>
                     <span style={{ flex: 1 }}>{item.name}</span>
-                    <span style={{ fontWeight: 'bold' }}>${item.price}</span>
+                    <span style={{ fontWeight: 'bold' }}>Rs.{item.price}</span>
                   </div>
                 ))}
               </div>
@@ -106,7 +106,7 @@ const Cart = ({ user, cart, setCart }) => {
                 borderTop: '2px solid var(--light-brown)'
               }}>
                 <span>Total:</span>
-                <span>${totalAmount.toFixed(2)}</span>
+                <span>Rs.{totalAmount.toFixed(2)}</span>
               </div>
               
               <button 

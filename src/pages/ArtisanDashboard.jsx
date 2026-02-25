@@ -20,7 +20,7 @@ const ArtisanDashboard = ({ user }) => {
             </div>
             <div style={{ background: 'var(--light-brown)', padding: '20px', borderRadius: '10px', textAlign: 'center' }}>
               <h4>Total Sales</h4>
-              <p style={{ fontSize: '2rem', fontWeight: 'bold', color: 'var(--dark-brown)' }}>$1,240</p>
+              <p style={{ fontSize: '2rem', fontWeight: 'bold', color: 'var(--dark-brown)' }}>Rs.5500</p>
             </div>
             <div style={{ background: 'var(--light-brown)', padding: '20px', borderRadius: '10px', textAlign: 'center' }}>
               <h4>Pending Orders</h4>
@@ -56,7 +56,7 @@ const ArtisanDashboard = ({ user }) => {
                 }}>
                   <div>
                     <strong>Traditional Pottery #{item}</strong>
-                    <p style={{ margin: 0, color: 'var(--secondary-brown)' }}>Price: $45.99 | Stock: 5</p>
+                    <p style={{ margin: 0, color: 'var(--secondary-brown)' }}>Price: Rs.300 | Stock: 5</p>
                   </div>
                   <div style={{ display: 'flex', gap: '10px' }}>
                     <button className="btn btn-secondary" style={{ padding: '5px 10px' }}>Edit</button>
@@ -76,9 +76,9 @@ const ArtisanDashboard = ({ user }) => {
           <h4>Recent Orders</h4>
           <div style={{ display: 'grid', gap: '15px', marginTop: '20px' }}>
             {[
-              { id: 'ORD-001', product: 'Bamboo Basket', customer: 'John Doe', status: 'Shipped' },
-              { id: 'ORD-002', product: 'Wood Carving', customer: 'Jane Smith', status: 'Processing' },
-              { id: 'ORD-003', product: 'Tribal Shawl', customer: 'Mike Johnson', status: 'Pending' }
+              { id: 'ORD-001', product: 'Bamboo Basket', customer: 'Sita', status: 'Shipped' },
+              { id: 'ORD-002', product: 'Wood Carving', customer: 'Ram', status: 'Processing' },
+              { id: 'ORD-003', product: 'Tribal Shawl', customer: 'Riya', status: 'Pending' }
             ].map(order => (
               <div key={order.id} style={{ 
                 padding: '15px', 
@@ -231,7 +231,7 @@ const ArtisanDashboard = ({ user }) => {
             <h3>Sales Analytics</h3>
             <p>View your sales performance and insights</p>
             <div style={{ marginTop: '15px', padding: '10px', background: 'var(--cream)', borderRadius: '5px' }}>
-              <strong>$1,240 Revenue</strong>
+              <strong>Rs.5500 Revenue</strong>
             </div>
           </div>
         </div>

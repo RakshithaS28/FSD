@@ -18,7 +18,7 @@ const ProductCard = ({ product }) => {
           {product.category}
         </p>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span className="product-price">${product.price}</span>
+          <span className="product-price">Rs.{product.price}</span>
           <button 
             onClick={() => navigate(`/product/${product.id}`)}
             className="btn btn-primary"
